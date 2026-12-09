@@ -1,0 +1,15 @@
+producer,site_key,date,doc_id,area_ha,method_family,delta_ha,printed_method_changed,decrease
+CONAE,AR1010-Epuyen,2026-01-09,35022770,3931.0,unspecified,,,
+CONAE,AR1010-Epuyen,2026-01-19,35124042,15600.0,dNBR,11669.0,True,False
+CONAE,AR1010-Epuyen,2026-01-24,35286389,18935.0,dNBR,3335.0,False,False
+CONAE,AR1010-Epuyen,2026-01-29,35436997,24262.0,unspecified,5327.0,True,False
+CONAE,AR1010-LosAlerces,2026-01-09,35022830,7313.0,dNBR,,,
+CONAE,AR1010-LosAlerces,2026-01-19,35159760,12430.0,dNBR,5117.0,False,False
+CONAE,AR1010-LosAlerces,2026-01-24,35281237,13409.0,dNBR,979.0,False,False
+CONAE,AR1010-LosAlerces,2026-01-29,35436997,27569.0,unspecified,14160.0,True,False
+UE Geoinformation,CL1013-AOI3-Laja,2026-01-22,35304175,2612.0,RBR (BAS service),,,
+UE Geoinformation,CL1013-AOI3-Laja,2026-01-27,35316343,2730.0,unspecified,118.0,True,False
+UE Geoinformation,CL1013-AOI5-Collipulli,2026-01-22,35304156,1334.0,unspecified,,,
+UE Geoinformation,CL1013-AOI5-Collipulli,2026-02-01,35588797,1314.0,RBR (BAS service),-20.0,True,True
+UE Geoinformation,KZ1049-AOI3,2026-08-15,37782872,37377.0,unspecified,,,
+UE Geoinformation,KZ1049-AOI3,2026-08-18,37782872,113227.0,unspecified,75850.0,False,False

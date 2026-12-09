@@ -1,0 +1,32 @@
+doc_id,site_key,component,area_value,area_unit,printed_as_of,basis_s2_date,label_printed
+35022830,AR1010-LosAlerces,total,7313,ha,2026-01-10,2026-01-09,Potencial area afectada al 10/01/2026
+35063152,AR1010-LosAlerces,total,5500,ha,,2026-01-09,Estimated Burned Area
+35022770,AR1010-Epuyen,total,3931,ha,2026-01-09,2026-01-09,Potencial area afectada al 09-01-2026
+35124042,AR1010-Epuyen,total,15600,ha,2026-01-19,2026-01-19,Potencial area afectada al 19-01-2026
+35159760,AR1010-LosAlerces,total,12430,ha,2026-01-19,2026-01-19,Potencial area afectada al 19/01/2026
+35281237,AR1010-LosAlerces,total,13409,ha,2026-01-24,2026-01-24,Potencial area afectada al 24/01/2026
+35286389,AR1010-Epuyen,total,18935,ha,2026-01-24,2026-01-24,Potencial area afectada al 24/01/2026
+35436997,AR1010-Epuyen,part,24262,ha,2026-01-29,2026-01-29,Potencial area afectada al 29/01
+35436997,AR1010-LosAlerces,part,27569,ha,2026-01-29,2026-01-29,Potencial area afectada al 29/01
+35436997,AR1010-ComarcaAndina,total,51831,ha,2026-01-29,2026-01-29,Area total afectada al 29/01
+35097942,ZA1011-Stanford,increment,10895.4,ha,2026-01-13,,Area burnt - 13 January 2026
+35097942,ZA1011-Stanford,increment,69.8,ha,2026-01-14,,Area of flare-up - 14 January 2026
+35097942,ZA1011-Stanford,increment,2274.3,ha,2026-01-19,2026-01-19,New area burnt - 19 January 2026
+35143135,ZA1011-PearlyBeach,total,22243,ha,,2026-01-19,Detected burnt area
+35159734,ZA1011-Stanford,total,11548,ha,,2026-01-19,Detected burnt area
+35209356,ZA1011-Stanford,total,11548,ha,,2026-01-19,Detected burnt area
+35262443,ZA1011-Soetkraal,total,144,km2,,,approximately 144 km2
+35267998,ZA1011-Greyton,total,13.9,km2,,,approximately 13.9 km2
+35268890,ZA1011-MosselBay,total,6.4,km2,,,approximately 6.4 km2
+35588778,CL1013-AOI1-Concepcion,total,13545,ha,,2026-02-01,Detected burnt area
+35304194,CL1013-AOI2-Florida,total,2042,ha,,2026-01-22,Detected burnt area
+35304175,CL1013-AOI3-Laja,total,2612,ha,,2026-01-22,Detected burnt area
+35316343,CL1013-AOI3-Laja,total,2730,ha,,2026-01-27,Detected burnt area
+35269181,CL1013-AOI4-LasNieves,total,1171,ha,,2026-01-22,Detected burnt area
+35304156,CL1013-AOI5-Collipulli,total,1334,ha,,2026-01-22,Detected burnt area
+35588797,CL1013-AOI5-Collipulli,total,1314,ha,,2026-02-01,Detected burnt area
+37774079,KZ1049-AOI1-2,total,404,ha,2026-08-16,2026-08-16,Burnt area 2026-08-16
+37782872,KZ1049-AOI3,total,37377,ha,2026-08-15,2026-08-15,Burnt area 2026-08-15
+37782872,KZ1049-AOI3,total,113227,ha,2026-08-18,2026-08-18,Burnt area 2026-08-18
+37833437,RS1051-AOI1,total,4611,ha,2026-08-18,2026-08-18,Burnt area 2026-08-18
+37411256,KZ1038-Talgar,total,0.7951,km2,,2026-07-10,Potentially affected area

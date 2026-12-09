@@ -1,0 +1,30 @@
+doc_id,source,issue_class,severity,field,printed,expected,evidence
+35063152,map,typo_coordinate,high,AOI longitude,70.0211°W,72.0211°W,The printed AOI would start 150 km east of the mapped fire; the map frame and the inset sit at ~71.6-72.0°W
+35022830,map,typo_number,high,hotspot sensor resolution,10000m (MODIS),1000 m,The other CONAE maps of the same activation print 1000 m for MODIS
+35022770,map,typo_year,high,hotspot dates,09-10/01/2025,09-10/01/2026,Hotspot legend and production date are 2026
+37774079,map,typo_year,medium,data credit year,[0226],[2026],Imagery date 16 August 2026
+35903449,map,typo_year,high,event period,February 2025,February 2026,Title and source data are February 2026
+35097942,map,stale_field,medium,map date,14 January 2026,19 January 2026,Title and newest burnt area are dated 19 January 2026
+35097942,map,layer_name_leak,low,legend,towns2 / roads2,towns / roads,GIS layer names exposed in the legend
+35097942,map,legend_ambiguity,medium,legend,two classes with the same blue outline,distinct symbols,Flare-up (14 Jan) and new area (19 Jan) cannot be told apart
+35304194,map,method_label_mismatch,medium,method text,Normalized Burn Ratio,Relativized Burn Ratio,Legend says RBR; the same BAS service text in 35588778/35588797 says Relativized Burn Ratio
+35304175,map,method_label_mismatch,medium,method text,Normalized Burn Ratio,Relativized Burn Ratio,Legend says RBR; the same BAS service text in 35588778/35588797 says Relativized Burn Ratio
+35269181,map,method_label_mismatch,medium,method text,Normalized Burn Ratio,Relativized Burn Ratio,Legend says RBR; the same BAS service text in 35588778/35588797 says Relativized Burn Ratio
+37411256,map,terminology_inconsistency,medium,event type,mudflow / flood / landslide,one event type,"Title says mudflow, description says flood event, legend and method say landslide"
+37782872,map,undeclared_date,low,imagery dates,composite 2026-08-13 to 2026-08-18,dates listed in the imagery panel,The imagery panel lists only 15 and 18 August
+35209356,map,credit_year_incomplete,low,data credit year,[2026],"[2025, 2026]",Pre-event image is 15 December 2025; the 2D map of the same product prints [2025 2026]
+35304175,map,credit_year_incomplete,low,data credit year,[2026],"[2025, 2026]",Pre-event image is 25 December 2025
+35316343,map,typo_text,low,inset caption,Multemporal,Multitemporal,Template text repeated across the producer's maps
+35588778,map,typo_text,low,inset caption,Multemporal,Multitemporal,Template text repeated across the producer's maps
+35304194,map,typo_text,low,inset caption,Multemporal,Multitemporal,Template text repeated across the producer's maps
+35304175,map,typo_text,low,inset caption,Multemporal,Multitemporal,Template text repeated across the producer's maps
+35269181,map,typo_text,low,inset caption,Multemporal,Multitemporal,Template text repeated across the producer's maps
+35268890,map,typo_text,low,description,and and Vakansieplaas,and Vakansieplaas,Duplicated word
+35903449,map,typo_text,low,title,Aactivation,Activation,
+36401497,map,typo_text,low,producer address,The Innovation Hug,The Innovation Hub,
+36401497,map,placeholder_left,low,map body,Text,(none),Default label left on the map near Milne Bay
+37411256,map,duplicated_text,low,credits,"Esri, TomTom, Garmin, ... Esri, TomTom, Garmin",single credit list,Basemap credit string repeated
+35909258,portal_metadata,typo_text,medium,product title,Xia-Xia,Xai-Xai,Place name misspelled in the portal title
+35124042,portal_metadata,typo_text,low,product title,detecction,detection,
+35903468,portal_metadata,typo_text,low,product title,int the,in the,
+37782872,portal_metadata,typo_text,low,product title,areamap,area map,

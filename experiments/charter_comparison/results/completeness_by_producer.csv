@@ -1,0 +1,8 @@
+producer,share_present,n_judgements,n_products,mean_score
+CONAE,0.816,147,7,17.143
+CONIDA,0.595,42,2,12.500
+Independent analyst,0.429,21,1,9.000
+MBRSC,0.619,42,2,13.000
+ORBITAAI,0.667,21,1,14.000
+SANSA,0.401,147,7,8.429
+UE Geoinformation,0.721,315,15,15.133

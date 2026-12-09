@@ -1,0 +1,3 @@
+site_key,s2_date,producer_a,doc_a,area_a_ha,method_a,producer_b,doc_b,area_b_ha,method_b,abs_diff_ha,sym_pct_diff,ratio_max_min,note
+AR1010-LosAlerces,2026-01-09,CONAE,35022830,7313.00,dNBR,MBRSC,35063152,5500.00,NBR change detection,1813.00,28.30,1.33,same Sentinel-2 date; map extents not verified to be identical
+ZA1011-Stanford,2026-01-19,SANSA,35097942,13239.50,unspecified,UE Geoinformation,35159734,11548.00,unspecified,1691.50,13.65,1.15,same Sentinel-2 date; map extents not verified to be identical

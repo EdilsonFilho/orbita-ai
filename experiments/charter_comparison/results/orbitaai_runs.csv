@@ -1,0 +1,15 @@
+case_id,event_type,split,event_acquired,baseline_acquired,detected,area_km2,confidence,total_runtime_s,report_s,llm_text_published
+flood-in-dominican-republic-activation-1025,floods,train,2026-04-14,2026-01-29,False,,0.0000,0.5073,,False
+flood-in-kazakhstan-activation-1026,floods,train,2026-04-16,2026-03-27,False,,0.0000,0.3457,,False
+flood-in-kazakhstan-activation-1038,floods,train,2026-07-05,2026-06-18,False,,0.0000,0.4901,,False
+flood-in-morocco-activation-1016,floods,train,,,False,,0.0000,,,False
+flood-in-new-zealand-activation-1028,floods,train,2026-04-24,2026-04-09,False,,0.0000,0.4553,,False
+flood-in-new-zealand-activation-1039,floods,train,2026-07-09,2026-06-09,False,,0.0631,0.4654,,False
+flood-in-philippines-activation-1041,floods,train,2026-07-14,2026-06-07,False,,0.0000,0.4428,,False
+wildfire-in-argentina-activation-1010,fires,train,2026-01-09,2025-11-25,True,11.3532,0.3359,13.0650,10.4302,True
+wildfire-in-kazakhstan-activation-1044,fires,train,2026-07-20,2026-06-20,True,10.6232,0.7141,16.6908,14.3391,True
+wildfire-in-south-africa-activation-1011,fires,train,2026-01-14,2025-12-30,True,66.4632,0.7915,16.9575,14.1071,True
+wildfire-in-united-kingdom-of-great-britain-and-northern-ireland-activation-1030,fires,train,2026-05-26,2026-04-30,True,1.7336,0.3474,12.2531,9.9622,True
+flood-in-new-zealand-activation-1024,floods,train,2026-04-14,2026-03-05,False,,0.0000,0.3830,,False
+wildfire-in-united-kingdom-of-great-britain-and-northern-ireland-activation-1043,fires,train,2026-07-23,2026-04-29,True,8.3176,0.9099,16.9613,14.4543,True
+wildfire-in-united-kingdom-of-great-britain-and-northern-ireland-activation-1045,fires,train,2026-08-12,2026-07-13,True,28.0572,1.0000,16.8379,14.3865,True

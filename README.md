@@ -68,12 +68,38 @@ come from the computed metrics, and the generated text is checked against them.
 Each run appends one record to `data/metrics/runs.jsonl`: stage timings, detection confidence,
 geospatial metrics, imagery dates and cloud cover, and LLM usage.
 
+## Comparison with Charter products
+
+34 Charter map products built from Sentinel-2 (9 activations, 6 producers) were transcribed by hand:
+printed areas and dates, a 21-element report completeness rubric, and errors observed on the maps.
+The comparison measures disagreement between producers mapping the same site from the same
+Sentinel-2 date, area consistency over time, human errors and inconsistencies (typos, wrong dates,
+coordinate-system labels that do not match the grid, portal metadata vs. map), publication delay,
+and report completeness, with ORBITAAI scored on the same rubric.
+
+```bash
+python scripts/compare_charter_reports.py   # inputs/ -> results/*.csv, results/summary.json
+```
+
+`notebooks/02_charter_report_comparison.ipynb` reads only the CSVs in `results/` and writes the
+figures (PDF, PNG) to `figures/` and LaTeX tables to `results/`.
+
+| Folder (`experiments/charter_comparison/`) | Content |
+|---|---|
+| `inputs/charter_maps.csv` | One row per map: producer, site, dates, CRS label, grid values |
+| `inputs/area_statements.csv` | Every area figure printed on a map |
+| `inputs/report_rubric.csv` | Completeness rubric (Charter maps + ORBITAAI) |
+| `inputs/observed_issues.csv` | Errors read on the maps or in the portal metadata |
+| `results/` | Generated tables (catalog, divergence, issues, timeliness, completeness) |
+| `figures/` | Generated figures |
+
 ## Layout
 
 ```
 orbitaai/   pipeline modules (ingestion, preprocessing, detection, postprocessing,
             cartography, report, metrics logging)
-scripts/    case backfill and imagery download
-notebooks/  end-to-end run
+scripts/    case backfill, imagery download, evaluation scripts
+notebooks/  end-to-end run; comparison with Charter products
+experiments/ Charter product comparison (inputs, results, figures)
 data/       local case bank, outputs and metrics (not tracked)
 ```

@@ -1,0 +1,26 @@
+producer,issue_family,issue_class,n,n_maps,per_map
+CONAE,dates & metadata,as_of_after_image,1,7,0.143
+CONAE,typographic,typo_number,1,7,0.143
+CONAE,typographic,typo_text,1,7,0.143
+CONAE,typographic,typo_year,1,7,0.143
+CONIDA,typographic,typo_text,2,2,1.000
+CONIDA,typographic,typo_year,1,2,0.500
+Independent analyst,dates & metadata,metadata_date_mismatch,1,1,1.000
+Independent analyst,typographic,typo_text,1,1,1.000
+MBRSC,method & semantics,terminology_inconsistency,1,2,0.500
+MBRSC,typographic,duplicated_text,1,2,0.500
+MBRSC,typographic,typo_coordinate,1,2,0.500
+SANSA,cartographic,layer_name_leak,1,7,0.143
+SANSA,cartographic,legend_ambiguity,1,7,0.143
+SANSA,cartographic,placeholder_left,1,7,0.143
+SANSA,dates & metadata,metadata_date_mismatch,2,7,0.286
+SANSA,dates & metadata,stale_field,1,7,0.143
+SANSA,typographic,typo_text,2,7,0.286
+UE Geoinformation,coordinate system,crs_label_mismatch,14,15,0.933
+UE Geoinformation,dates & metadata,credit_year_incomplete,2,15,0.133
+UE Geoinformation,dates & metadata,metadata_date_mismatch,4,15,0.267
+UE Geoinformation,dates & metadata,undeclared_date,1,15,0.067
+UE Geoinformation,method & semantics,method_label_mismatch,3,15,0.200
+UE Geoinformation,method & semantics,non_monotonic_area,1,15,0.067
+UE Geoinformation,typographic,typo_text,6,15,0.400
+UE Geoinformation,typographic,typo_year,1,15,0.067

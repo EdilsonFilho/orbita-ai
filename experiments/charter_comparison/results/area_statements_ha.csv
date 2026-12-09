@@ -1,0 +1,32 @@
+doc_id,site_key,component,area_value,area_unit,printed_as_of,basis_s2_date,label_printed,area_ha,producer,activation,method_family
+35022830,AR1010-LosAlerces,total,7313.0,ha,2026-01-10,2026-01-09,Potencial area afectada al 10/01/2026,7313.0,CONAE,1010,dNBR
+35063152,AR1010-LosAlerces,total,5500.0,ha,,2026-01-09,Estimated Burned Area,5500.0,MBRSC,1010,NBR change detection
+35022770,AR1010-Epuyen,total,3931.0,ha,2026-01-09,2026-01-09,Potencial area afectada al 09-01-2026,3931.0,CONAE,1010,unspecified
+35124042,AR1010-Epuyen,total,15600.0,ha,2026-01-19,2026-01-19,Potencial area afectada al 19-01-2026,15600.0,CONAE,1010,dNBR
+35159760,AR1010-LosAlerces,total,12430.0,ha,2026-01-19,2026-01-19,Potencial area afectada al 19/01/2026,12430.0,CONAE,1010,dNBR
+35281237,AR1010-LosAlerces,total,13409.0,ha,2026-01-24,2026-01-24,Potencial area afectada al 24/01/2026,13409.0,CONAE,1010,dNBR
+35286389,AR1010-Epuyen,total,18935.0,ha,2026-01-24,2026-01-24,Potencial area afectada al 24/01/2026,18935.0,CONAE,1010,dNBR
+35436997,AR1010-Epuyen,part,24262.0,ha,2026-01-29,2026-01-29,Potencial area afectada al 29/01,24262.0,CONAE,1010,unspecified
+35436997,AR1010-LosAlerces,part,27569.0,ha,2026-01-29,2026-01-29,Potencial area afectada al 29/01,27569.0,CONAE,1010,unspecified
+35436997,AR1010-ComarcaAndina,total,51831.0,ha,2026-01-29,2026-01-29,Area total afectada al 29/01,51831.0,CONAE,1010,unspecified
+35097942,ZA1011-Stanford,increment,10895.4,ha,2026-01-13,,Area burnt - 13 January 2026,10895.4,SANSA,1011,unspecified
+35097942,ZA1011-Stanford,increment,69.8,ha,2026-01-14,,Area of flare-up - 14 January 2026,69.8,SANSA,1011,unspecified
+35097942,ZA1011-Stanford,increment,2274.3,ha,2026-01-19,2026-01-19,New area burnt - 19 January 2026,2274.3,SANSA,1011,unspecified
+35143135,ZA1011-PearlyBeach,total,22243.0,ha,,2026-01-19,Detected burnt area,22243.0,UE Geoinformation,1011,unspecified
+35159734,ZA1011-Stanford,total,11548.0,ha,,2026-01-19,Detected burnt area,11548.0,UE Geoinformation,1011,unspecified
+35209356,ZA1011-Stanford,total,11548.0,ha,,2026-01-19,Detected burnt area,11548.0,UE Geoinformation,1011,multitemporal composite
+35262443,ZA1011-Soetkraal,total,144.0,km2,,,approximately 144 km2,14400.0,SANSA,1011,unspecified
+35267998,ZA1011-Greyton,total,13.9,km2,,,approximately 13.9 km2,1390.0,SANSA,1011,unspecified
+35268890,ZA1011-MosselBay,total,6.4,km2,,,approximately 6.4 km2,640.0,SANSA,1011,unspecified
+35588778,CL1013-AOI1-Concepcion,total,13545.0,ha,,2026-02-01,Detected burnt area,13545.0,UE Geoinformation,1013,RBR (BAS service)
+35304194,CL1013-AOI2-Florida,total,2042.0,ha,,2026-01-22,Detected burnt area,2042.0,UE Geoinformation,1013,RBR (BAS service)
+35304175,CL1013-AOI3-Laja,total,2612.0,ha,,2026-01-22,Detected burnt area,2612.0,UE Geoinformation,1013,RBR (BAS service)
+35316343,CL1013-AOI3-Laja,total,2730.0,ha,,2026-01-27,Detected burnt area,2730.0,UE Geoinformation,1013,unspecified
+35269181,CL1013-AOI4-LasNieves,total,1171.0,ha,,2026-01-22,Detected burnt area,1171.0,UE Geoinformation,1013,RBR (BAS service)
+35304156,CL1013-AOI5-Collipulli,total,1334.0,ha,,2026-01-22,Detected burnt area,1334.0,UE Geoinformation,1013,unspecified
+35588797,CL1013-AOI5-Collipulli,total,1314.0,ha,,2026-02-01,Detected burnt area,1314.0,UE Geoinformation,1013,RBR (BAS service)
+37774079,KZ1049-AOI1-2,total,404.0,ha,2026-08-16,2026-08-16,Burnt area 2026-08-16,404.0,UE Geoinformation,1049,unspecified
+37782872,KZ1049-AOI3,total,37377.0,ha,2026-08-15,2026-08-15,Burnt area 2026-08-15,37377.0,UE Geoinformation,1049,unspecified
+37782872,KZ1049-AOI3,total,113227.0,ha,2026-08-18,2026-08-18,Burnt area 2026-08-18,113227.0,UE Geoinformation,1049,unspecified
+37833437,RS1051-AOI1,total,4611.0,ha,2026-08-18,2026-08-18,Burnt area 2026-08-18,4611.0,UE Geoinformation,1051,unspecified
+37411256,KZ1038-Talgar,total,0.7951,km2,,2026-07-10,Potentially affected area,79.51,MBRSC,1038,NIR/red index change detection

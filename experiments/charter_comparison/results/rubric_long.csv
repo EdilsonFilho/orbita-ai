@@ -1,0 +1,736 @@
+doc_id,element,present,producer
+35022830,title,1,CONAE
+35022770,title,1,CONAE
+35124042,title,1,CONAE
+35159760,title,1,CONAE
+35281237,title,1,CONAE
+35286389,title,1,CONAE
+35436997,title,1,CONAE
+35063152,title,1,MBRSC
+37411256,title,1,MBRSC
+35097942,title,1,SANSA
+35262443,title,0,SANSA
+35267998,title,0,SANSA
+35268890,title,0,SANSA
+35513493,title,1,SANSA
+35513712,title,1,SANSA
+36401497,title,1,SANSA
+35143135,title,1,UE Geoinformation
+35159734,title,1,UE Geoinformation
+35209356,title,1,UE Geoinformation
+35588778,title,1,UE Geoinformation
+35304194,title,1,UE Geoinformation
+35304175,title,1,UE Geoinformation
+35316343,title,1,UE Geoinformation
+35269181,title,1,UE Geoinformation
+35304156,title,1,UE Geoinformation
+35588797,title,1,UE Geoinformation
+37774079,title,1,UE Geoinformation
+37782872,title,1,UE Geoinformation
+37833437,title,1,UE Geoinformation
+37838812,title,1,UE Geoinformation
+37840412,title,1,UE Geoinformation
+35903449,title,1,CONIDA
+35903468,title,1,CONIDA
+35909258,title,1,Independent analyst
+ORBITAAI,title,1,ORBITAAI
+35022830,activation_id,1,CONAE
+35022770,activation_id,1,CONAE
+35124042,activation_id,1,CONAE
+35159760,activation_id,1,CONAE
+35281237,activation_id,1,CONAE
+35286389,activation_id,1,CONAE
+35436997,activation_id,1,CONAE
+35063152,activation_id,0,MBRSC
+37411256,activation_id,0,MBRSC
+35097942,activation_id,0,SANSA
+35262443,activation_id,0,SANSA
+35267998,activation_id,0,SANSA
+35268890,activation_id,0,SANSA
+35513493,activation_id,0,SANSA
+35513712,activation_id,0,SANSA
+36401497,activation_id,0,SANSA
+35143135,activation_id,1,UE Geoinformation
+35159734,activation_id,1,UE Geoinformation
+35209356,activation_id,1,UE Geoinformation
+35588778,activation_id,1,UE Geoinformation
+35304194,activation_id,1,UE Geoinformation
+35304175,activation_id,1,UE Geoinformation
+35316343,activation_id,1,UE Geoinformation
+35269181,activation_id,1,UE Geoinformation
+35304156,activation_id,1,UE Geoinformation
+35588797,activation_id,1,UE Geoinformation
+37774079,activation_id,1,UE Geoinformation
+37782872,activation_id,1,UE Geoinformation
+37833437,activation_id,1,UE Geoinformation
+37838812,activation_id,1,UE Geoinformation
+37840412,activation_id,1,UE Geoinformation
+35903449,activation_id,1,CONIDA
+35903468,activation_id,1,CONIDA
+35909258,activation_id,1,Independent analyst
+ORBITAAI,activation_id,1,ORBITAAI
+35022830,event_image_date,1,CONAE
+35022770,event_image_date,1,CONAE
+35124042,event_image_date,1,CONAE
+35159760,event_image_date,1,CONAE
+35281237,event_image_date,1,CONAE
+35286389,event_image_date,1,CONAE
+35436997,event_image_date,1,CONAE
+35063152,event_image_date,1,MBRSC
+37411256,event_image_date,1,MBRSC
+35097942,event_image_date,1,SANSA
+35262443,event_image_date,0,SANSA
+35267998,event_image_date,0,SANSA
+35268890,event_image_date,0,SANSA
+35513493,event_image_date,1,SANSA
+35513712,event_image_date,1,SANSA
+36401497,event_image_date,1,SANSA
+35143135,event_image_date,1,UE Geoinformation
+35159734,event_image_date,1,UE Geoinformation
+35209356,event_image_date,1,UE Geoinformation
+35588778,event_image_date,1,UE Geoinformation
+35304194,event_image_date,1,UE Geoinformation
+35304175,event_image_date,1,UE Geoinformation
+35316343,event_image_date,1,UE Geoinformation
+35269181,event_image_date,1,UE Geoinformation
+35304156,event_image_date,1,UE Geoinformation
+35588797,event_image_date,1,UE Geoinformation
+37774079,event_image_date,1,UE Geoinformation
+37782872,event_image_date,1,UE Geoinformation
+37833437,event_image_date,1,UE Geoinformation
+37838812,event_image_date,1,UE Geoinformation
+37840412,event_image_date,1,UE Geoinformation
+35903449,event_image_date,1,CONIDA
+35903468,event_image_date,1,CONIDA
+35909258,event_image_date,1,Independent analyst
+ORBITAAI,event_image_date,1,ORBITAAI
+35022830,pre_image_date,0,CONAE
+35022770,pre_image_date,0,CONAE
+35124042,pre_image_date,1,CONAE
+35159760,pre_image_date,0,CONAE
+35281237,pre_image_date,0,CONAE
+35286389,pre_image_date,1,CONAE
+35436997,pre_image_date,0,CONAE
+35063152,pre_image_date,1,MBRSC
+37411256,pre_image_date,1,MBRSC
+35097942,pre_image_date,0,SANSA
+35262443,pre_image_date,0,SANSA
+35267998,pre_image_date,0,SANSA
+35268890,pre_image_date,0,SANSA
+35513493,pre_image_date,0,SANSA
+35513712,pre_image_date,0,SANSA
+36401497,pre_image_date,0,SANSA
+35143135,pre_image_date,1,UE Geoinformation
+35159734,pre_image_date,1,UE Geoinformation
+35209356,pre_image_date,1,UE Geoinformation
+35588778,pre_image_date,1,UE Geoinformation
+35304194,pre_image_date,1,UE Geoinformation
+35304175,pre_image_date,1,UE Geoinformation
+35316343,pre_image_date,1,UE Geoinformation
+35269181,pre_image_date,1,UE Geoinformation
+35304156,pre_image_date,1,UE Geoinformation
+35588797,pre_image_date,1,UE Geoinformation
+37774079,pre_image_date,1,UE Geoinformation
+37782872,pre_image_date,0,UE Geoinformation
+37833437,pre_image_date,1,UE Geoinformation
+37838812,pre_image_date,0,UE Geoinformation
+37840412,pre_image_date,0,UE Geoinformation
+35903449,pre_image_date,1,CONIDA
+35903468,pre_image_date,1,CONIDA
+35909258,pre_image_date,1,Independent analyst
+ORBITAAI,pre_image_date,1,ORBITAAI
+35022830,production_date,1,CONAE
+35022770,production_date,1,CONAE
+35124042,production_date,1,CONAE
+35159760,production_date,1,CONAE
+35281237,production_date,1,CONAE
+35286389,production_date,1,CONAE
+35436997,production_date,1,CONAE
+35063152,production_date,0,MBRSC
+37411256,production_date,0,MBRSC
+35097942,production_date,1,SANSA
+35262443,production_date,0,SANSA
+35267998,production_date,0,SANSA
+35268890,production_date,0,SANSA
+35513493,production_date,1,SANSA
+35513712,production_date,1,SANSA
+36401497,production_date,1,SANSA
+35143135,production_date,0,UE Geoinformation
+35159734,production_date,0,UE Geoinformation
+35209356,production_date,0,UE Geoinformation
+35588778,production_date,0,UE Geoinformation
+35304194,production_date,0,UE Geoinformation
+35304175,production_date,0,UE Geoinformation
+35316343,production_date,0,UE Geoinformation
+35269181,production_date,0,UE Geoinformation
+35304156,production_date,0,UE Geoinformation
+35588797,production_date,0,UE Geoinformation
+37774079,production_date,0,UE Geoinformation
+37782872,production_date,0,UE Geoinformation
+37833437,production_date,0,UE Geoinformation
+37838812,production_date,0,UE Geoinformation
+37840412,production_date,0,UE Geoinformation
+35903449,production_date,0,CONIDA
+35903468,production_date,0,CONIDA
+35909258,production_date,0,Independent analyst
+ORBITAAI,production_date,1,ORBITAAI
+35022830,satellite,1,CONAE
+35022770,satellite,1,CONAE
+35124042,satellite,1,CONAE
+35159760,satellite,1,CONAE
+35281237,satellite,1,CONAE
+35286389,satellite,1,CONAE
+35436997,satellite,1,CONAE
+35063152,satellite,1,MBRSC
+37411256,satellite,1,MBRSC
+35097942,satellite,0,SANSA
+35262443,satellite,1,SANSA
+35267998,satellite,1,SANSA
+35268890,satellite,1,SANSA
+35513493,satellite,1,SANSA
+35513712,satellite,1,SANSA
+36401497,satellite,1,SANSA
+35143135,satellite,1,UE Geoinformation
+35159734,satellite,1,UE Geoinformation
+35209356,satellite,1,UE Geoinformation
+35588778,satellite,1,UE Geoinformation
+35304194,satellite,1,UE Geoinformation
+35304175,satellite,1,UE Geoinformation
+35316343,satellite,1,UE Geoinformation
+35269181,satellite,1,UE Geoinformation
+35304156,satellite,1,UE Geoinformation
+35588797,satellite,1,UE Geoinformation
+37774079,satellite,1,UE Geoinformation
+37782872,satellite,1,UE Geoinformation
+37833437,satellite,1,UE Geoinformation
+37838812,satellite,1,UE Geoinformation
+37840412,satellite,1,UE Geoinformation
+35903449,satellite,1,CONIDA
+35903468,satellite,1,CONIDA
+35909258,satellite,1,Independent analyst
+ORBITAAI,satellite,1,ORBITAAI
+35022830,resolution,1,CONAE
+35022770,resolution,1,CONAE
+35124042,resolution,1,CONAE
+35159760,resolution,1,CONAE
+35281237,resolution,1,CONAE
+35286389,resolution,1,CONAE
+35436997,resolution,1,CONAE
+35063152,resolution,0,MBRSC
+37411256,resolution,0,MBRSC
+35097942,resolution,0,SANSA
+35262443,resolution,0,SANSA
+35267998,resolution,0,SANSA
+35268890,resolution,0,SANSA
+35513493,resolution,0,SANSA
+35513712,resolution,0,SANSA
+36401497,resolution,0,SANSA
+35143135,resolution,1,UE Geoinformation
+35159734,resolution,1,UE Geoinformation
+35209356,resolution,1,UE Geoinformation
+35588778,resolution,1,UE Geoinformation
+35304194,resolution,1,UE Geoinformation
+35304175,resolution,1,UE Geoinformation
+35316343,resolution,1,UE Geoinformation
+35269181,resolution,1,UE Geoinformation
+35304156,resolution,1,UE Geoinformation
+35588797,resolution,1,UE Geoinformation
+37774079,resolution,1,UE Geoinformation
+37782872,resolution,1,UE Geoinformation
+37833437,resolution,1,UE Geoinformation
+37838812,resolution,1,UE Geoinformation
+37840412,resolution,1,UE Geoinformation
+35903449,resolution,0,CONIDA
+35903468,resolution,0,CONIDA
+35909258,resolution,0,Independent analyst
+ORBITAAI,resolution,0,ORBITAAI
+35022830,crs,1,CONAE
+35022770,crs,1,CONAE
+35124042,crs,1,CONAE
+35159760,crs,1,CONAE
+35281237,crs,1,CONAE
+35286389,crs,1,CONAE
+35436997,crs,1,CONAE
+35063152,crs,0,MBRSC
+37411256,crs,0,MBRSC
+35097942,crs,1,SANSA
+35262443,crs,0,SANSA
+35267998,crs,0,SANSA
+35268890,crs,0,SANSA
+35513493,crs,1,SANSA
+35513712,crs,1,SANSA
+36401497,crs,1,SANSA
+35143135,crs,1,UE Geoinformation
+35159734,crs,1,UE Geoinformation
+35209356,crs,0,UE Geoinformation
+35588778,crs,1,UE Geoinformation
+35304194,crs,1,UE Geoinformation
+35304175,crs,1,UE Geoinformation
+35316343,crs,1,UE Geoinformation
+35269181,crs,1,UE Geoinformation
+35304156,crs,1,UE Geoinformation
+35588797,crs,1,UE Geoinformation
+37774079,crs,1,UE Geoinformation
+37782872,crs,1,UE Geoinformation
+37833437,crs,1,UE Geoinformation
+37838812,crs,1,UE Geoinformation
+37840412,crs,1,UE Geoinformation
+35903449,crs,0,CONIDA
+35903468,crs,0,CONIDA
+35909258,crs,0,Independent analyst
+ORBITAAI,crs,1,ORBITAAI
+35022830,scale,1,CONAE
+35022770,scale,1,CONAE
+35124042,scale,1,CONAE
+35159760,scale,1,CONAE
+35281237,scale,1,CONAE
+35286389,scale,1,CONAE
+35436997,scale,1,CONAE
+35063152,scale,1,MBRSC
+37411256,scale,1,MBRSC
+35097942,scale,1,SANSA
+35262443,scale,1,SANSA
+35267998,scale,1,SANSA
+35268890,scale,1,SANSA
+35513493,scale,1,SANSA
+35513712,scale,1,SANSA
+36401497,scale,1,SANSA
+35143135,scale,1,UE Geoinformation
+35159734,scale,1,UE Geoinformation
+35209356,scale,0,UE Geoinformation
+35588778,scale,1,UE Geoinformation
+35304194,scale,1,UE Geoinformation
+35304175,scale,1,UE Geoinformation
+35316343,scale,1,UE Geoinformation
+35269181,scale,1,UE Geoinformation
+35304156,scale,1,UE Geoinformation
+35588797,scale,1,UE Geoinformation
+37774079,scale,1,UE Geoinformation
+37782872,scale,1,UE Geoinformation
+37833437,scale,1,UE Geoinformation
+37838812,scale,1,UE Geoinformation
+37840412,scale,1,UE Geoinformation
+35903449,scale,1,CONIDA
+35903468,scale,1,CONIDA
+35909258,scale,1,Independent analyst
+ORBITAAI,scale,0,ORBITAAI
+35022830,north_arrow,1,CONAE
+35022770,north_arrow,1,CONAE
+35124042,north_arrow,1,CONAE
+35159760,north_arrow,1,CONAE
+35281237,north_arrow,1,CONAE
+35286389,north_arrow,1,CONAE
+35436997,north_arrow,1,CONAE
+35063152,north_arrow,1,MBRSC
+37411256,north_arrow,1,MBRSC
+35097942,north_arrow,1,SANSA
+35262443,north_arrow,1,SANSA
+35267998,north_arrow,1,SANSA
+35268890,north_arrow,1,SANSA
+35513493,north_arrow,1,SANSA
+35513712,north_arrow,1,SANSA
+36401497,north_arrow,1,SANSA
+35143135,north_arrow,0,UE Geoinformation
+35159734,north_arrow,0,UE Geoinformation
+35209356,north_arrow,0,UE Geoinformation
+35588778,north_arrow,0,UE Geoinformation
+35304194,north_arrow,0,UE Geoinformation
+35304175,north_arrow,0,UE Geoinformation
+35316343,north_arrow,0,UE Geoinformation
+35269181,north_arrow,0,UE Geoinformation
+35304156,north_arrow,0,UE Geoinformation
+35588797,north_arrow,0,UE Geoinformation
+37774079,north_arrow,0,UE Geoinformation
+37782872,north_arrow,0,UE Geoinformation
+37833437,north_arrow,0,UE Geoinformation
+37838812,north_arrow,0,UE Geoinformation
+37840412,north_arrow,0,UE Geoinformation
+35903449,north_arrow,1,CONIDA
+35903468,north_arrow,1,CONIDA
+35909258,north_arrow,0,Independent analyst
+ORBITAAI,north_arrow,0,ORBITAAI
+35022830,grid,1,CONAE
+35022770,grid,1,CONAE
+35124042,grid,1,CONAE
+35159760,grid,1,CONAE
+35281237,grid,1,CONAE
+35286389,grid,1,CONAE
+35436997,grid,1,CONAE
+35063152,grid,1,MBRSC
+37411256,grid,1,MBRSC
+35097942,grid,1,SANSA
+35262443,grid,0,SANSA
+35267998,grid,0,SANSA
+35268890,grid,0,SANSA
+35513493,grid,1,SANSA
+35513712,grid,1,SANSA
+36401497,grid,1,SANSA
+35143135,grid,1,UE Geoinformation
+35159734,grid,1,UE Geoinformation
+35209356,grid,0,UE Geoinformation
+35588778,grid,1,UE Geoinformation
+35304194,grid,1,UE Geoinformation
+35304175,grid,1,UE Geoinformation
+35316343,grid,1,UE Geoinformation
+35269181,grid,1,UE Geoinformation
+35304156,grid,1,UE Geoinformation
+35588797,grid,1,UE Geoinformation
+37774079,grid,1,UE Geoinformation
+37782872,grid,1,UE Geoinformation
+37833437,grid,1,UE Geoinformation
+37838812,grid,1,UE Geoinformation
+37840412,grid,1,UE Geoinformation
+35903449,grid,1,CONIDA
+35903468,grid,1,CONIDA
+35909258,grid,1,Independent analyst
+ORBITAAI,grid,1,ORBITAAI
+35022830,legend,1,CONAE
+35022770,legend,1,CONAE
+35124042,legend,1,CONAE
+35159760,legend,1,CONAE
+35281237,legend,1,CONAE
+35286389,legend,1,CONAE
+35436997,legend,1,CONAE
+35063152,legend,1,MBRSC
+37411256,legend,1,MBRSC
+35097942,legend,1,SANSA
+35262443,legend,1,SANSA
+35267998,legend,1,SANSA
+35268890,legend,1,SANSA
+35513493,legend,0,SANSA
+35513712,legend,0,SANSA
+36401497,legend,1,SANSA
+35143135,legend,1,UE Geoinformation
+35159734,legend,1,UE Geoinformation
+35209356,legend,1,UE Geoinformation
+35588778,legend,1,UE Geoinformation
+35304194,legend,1,UE Geoinformation
+35304175,legend,1,UE Geoinformation
+35316343,legend,1,UE Geoinformation
+35269181,legend,1,UE Geoinformation
+35304156,legend,1,UE Geoinformation
+35588797,legend,1,UE Geoinformation
+37774079,legend,1,UE Geoinformation
+37782872,legend,1,UE Geoinformation
+37833437,legend,1,UE Geoinformation
+37838812,legend,1,UE Geoinformation
+37840412,legend,1,UE Geoinformation
+35903449,legend,1,CONIDA
+35903468,legend,1,CONIDA
+35909258,legend,0,Independent analyst
+ORBITAAI,legend,1,ORBITAAI
+35022830,locator,1,CONAE
+35022770,locator,1,CONAE
+35124042,locator,1,CONAE
+35159760,locator,1,CONAE
+35281237,locator,1,CONAE
+35286389,locator,1,CONAE
+35436997,locator,1,CONAE
+35063152,locator,1,MBRSC
+37411256,locator,1,MBRSC
+35097942,locator,0,SANSA
+35262443,locator,0,SANSA
+35267998,locator,0,SANSA
+35268890,locator,0,SANSA
+35513493,locator,0,SANSA
+35513712,locator,0,SANSA
+36401497,locator,0,SANSA
+35143135,locator,1,UE Geoinformation
+35159734,locator,1,UE Geoinformation
+35209356,locator,1,UE Geoinformation
+35588778,locator,1,UE Geoinformation
+35304194,locator,1,UE Geoinformation
+35304175,locator,1,UE Geoinformation
+35316343,locator,1,UE Geoinformation
+35269181,locator,1,UE Geoinformation
+35304156,locator,1,UE Geoinformation
+35588797,locator,1,UE Geoinformation
+37774079,locator,1,UE Geoinformation
+37782872,locator,1,UE Geoinformation
+37833437,locator,1,UE Geoinformation
+37838812,locator,1,UE Geoinformation
+37840412,locator,1,UE Geoinformation
+35903449,locator,1,CONIDA
+35903468,locator,1,CONIDA
+35909258,locator,1,Independent analyst
+ORBITAAI,locator,0,ORBITAAI
+35022830,area_figure,1,CONAE
+35022770,area_figure,1,CONAE
+35124042,area_figure,1,CONAE
+35159760,area_figure,1,CONAE
+35281237,area_figure,1,CONAE
+35286389,area_figure,1,CONAE
+35436997,area_figure,1,CONAE
+35063152,area_figure,1,MBRSC
+37411256,area_figure,1,MBRSC
+35097942,area_figure,1,SANSA
+35262443,area_figure,1,SANSA
+35267998,area_figure,1,SANSA
+35268890,area_figure,1,SANSA
+35513493,area_figure,0,SANSA
+35513712,area_figure,0,SANSA
+36401497,area_figure,0,SANSA
+35143135,area_figure,1,UE Geoinformation
+35159734,area_figure,1,UE Geoinformation
+35209356,area_figure,1,UE Geoinformation
+35588778,area_figure,1,UE Geoinformation
+35304194,area_figure,1,UE Geoinformation
+35304175,area_figure,1,UE Geoinformation
+35316343,area_figure,1,UE Geoinformation
+35269181,area_figure,1,UE Geoinformation
+35304156,area_figure,1,UE Geoinformation
+35588797,area_figure,1,UE Geoinformation
+37774079,area_figure,1,UE Geoinformation
+37782872,area_figure,1,UE Geoinformation
+37833437,area_figure,1,UE Geoinformation
+37838812,area_figure,0,UE Geoinformation
+37840412,area_figure,0,UE Geoinformation
+35903449,area_figure,0,CONIDA
+35903468,area_figure,0,CONIDA
+35909258,area_figure,0,Independent analyst
+ORBITAAI,area_figure,1,ORBITAAI
+35022830,method,1,CONAE
+35022770,method,0,CONAE
+35124042,method,1,CONAE
+35159760,method,1,CONAE
+35281237,method,1,CONAE
+35286389,method,1,CONAE
+35436997,method,0,CONAE
+35063152,method,1,MBRSC
+37411256,method,1,MBRSC
+35097942,method,0,SANSA
+35262443,method,0,SANSA
+35267998,method,0,SANSA
+35268890,method,0,SANSA
+35513493,method,0,SANSA
+35513712,method,0,SANSA
+36401497,method,0,SANSA
+35143135,method,0,UE Geoinformation
+35159734,method,0,UE Geoinformation
+35209356,method,0,UE Geoinformation
+35588778,method,1,UE Geoinformation
+35304194,method,1,UE Geoinformation
+35304175,method,1,UE Geoinformation
+35316343,method,0,UE Geoinformation
+35269181,method,1,UE Geoinformation
+35304156,method,0,UE Geoinformation
+35588797,method,1,UE Geoinformation
+37774079,method,0,UE Geoinformation
+37782872,method,0,UE Geoinformation
+37833437,method,0,UE Geoinformation
+37838812,method,0,UE Geoinformation
+37840412,method,0,UE Geoinformation
+35903449,method,1,CONIDA
+35903468,method,0,CONIDA
+35909258,method,0,Independent analyst
+ORBITAAI,method,0,ORBITAAI
+35022830,credits,1,CONAE
+35022770,credits,1,CONAE
+35124042,credits,1,CONAE
+35159760,credits,1,CONAE
+35281237,credits,1,CONAE
+35286389,credits,1,CONAE
+35436997,credits,1,CONAE
+35063152,credits,0,MBRSC
+37411256,credits,0,MBRSC
+35097942,credits,0,SANSA
+35262443,credits,1,SANSA
+35267998,credits,1,SANSA
+35268890,credits,1,SANSA
+35513493,credits,0,SANSA
+35513712,credits,0,SANSA
+36401497,credits,0,SANSA
+35143135,credits,1,UE Geoinformation
+35159734,credits,1,UE Geoinformation
+35209356,credits,1,UE Geoinformation
+35588778,credits,1,UE Geoinformation
+35304194,credits,1,UE Geoinformation
+35304175,credits,1,UE Geoinformation
+35316343,credits,1,UE Geoinformation
+35269181,credits,1,UE Geoinformation
+35304156,credits,1,UE Geoinformation
+35588797,credits,1,UE Geoinformation
+37774079,credits,1,UE Geoinformation
+37782872,credits,1,UE Geoinformation
+37833437,credits,1,UE Geoinformation
+37838812,credits,1,UE Geoinformation
+37840412,credits,1,UE Geoinformation
+35903449,credits,1,CONIDA
+35903468,credits,1,CONIDA
+35909258,credits,1,Independent analyst
+ORBITAAI,credits,0,ORBITAAI
+35022830,disclaimer,1,CONAE
+35022770,disclaimer,1,CONAE
+35124042,disclaimer,1,CONAE
+35159760,disclaimer,1,CONAE
+35281237,disclaimer,1,CONAE
+35286389,disclaimer,1,CONAE
+35436997,disclaimer,1,CONAE
+35063152,disclaimer,1,MBRSC
+37411256,disclaimer,1,MBRSC
+35097942,disclaimer,0,SANSA
+35262443,disclaimer,0,SANSA
+35267998,disclaimer,0,SANSA
+35268890,disclaimer,0,SANSA
+35513493,disclaimer,0,SANSA
+35513712,disclaimer,0,SANSA
+36401497,disclaimer,0,SANSA
+35143135,disclaimer,1,UE Geoinformation
+35159734,disclaimer,1,UE Geoinformation
+35209356,disclaimer,1,UE Geoinformation
+35588778,disclaimer,1,UE Geoinformation
+35304194,disclaimer,1,UE Geoinformation
+35304175,disclaimer,1,UE Geoinformation
+35316343,disclaimer,1,UE Geoinformation
+35269181,disclaimer,1,UE Geoinformation
+35304156,disclaimer,1,UE Geoinformation
+35588797,disclaimer,1,UE Geoinformation
+37774079,disclaimer,1,UE Geoinformation
+37782872,disclaimer,1,UE Geoinformation
+37833437,disclaimer,1,UE Geoinformation
+37838812,disclaimer,1,UE Geoinformation
+37840412,disclaimer,1,UE Geoinformation
+35903449,disclaimer,0,CONIDA
+35903468,disclaimer,0,CONIDA
+35909258,disclaimer,0,Independent analyst
+ORBITAAI,disclaimer,1,ORBITAAI
+35022830,producer,1,CONAE
+35022770,producer,1,CONAE
+35124042,producer,1,CONAE
+35159760,producer,1,CONAE
+35281237,producer,1,CONAE
+35286389,producer,1,CONAE
+35436997,producer,1,CONAE
+35063152,producer,1,MBRSC
+37411256,producer,1,MBRSC
+35097942,producer,1,SANSA
+35262443,producer,1,SANSA
+35267998,producer,1,SANSA
+35268890,producer,1,SANSA
+35513493,producer,1,SANSA
+35513712,producer,1,SANSA
+36401497,producer,1,SANSA
+35143135,producer,1,UE Geoinformation
+35159734,producer,1,UE Geoinformation
+35209356,producer,1,UE Geoinformation
+35588778,producer,1,UE Geoinformation
+35304194,producer,1,UE Geoinformation
+35304175,producer,1,UE Geoinformation
+35316343,producer,1,UE Geoinformation
+35269181,producer,1,UE Geoinformation
+35304156,producer,1,UE Geoinformation
+35588797,producer,1,UE Geoinformation
+37774079,producer,1,UE Geoinformation
+37782872,producer,1,UE Geoinformation
+37833437,producer,1,UE Geoinformation
+37838812,producer,1,UE Geoinformation
+37840412,producer,1,UE Geoinformation
+35903449,producer,1,CONIDA
+35903468,producer,1,CONIDA
+35909258,producer,0,Independent analyst
+ORBITAAI,producer,1,ORBITAAI
+35022830,confidence,0,CONAE
+35022770,confidence,0,CONAE
+35124042,confidence,0,CONAE
+35159760,confidence,0,CONAE
+35281237,confidence,0,CONAE
+35286389,confidence,0,CONAE
+35436997,confidence,0,CONAE
+35063152,confidence,0,MBRSC
+37411256,confidence,0,MBRSC
+35097942,confidence,0,SANSA
+35262443,confidence,0,SANSA
+35267998,confidence,0,SANSA
+35268890,confidence,0,SANSA
+35513493,confidence,0,SANSA
+35513712,confidence,0,SANSA
+36401497,confidence,0,SANSA
+35143135,confidence,0,UE Geoinformation
+35159734,confidence,0,UE Geoinformation
+35209356,confidence,0,UE Geoinformation
+35588778,confidence,0,UE Geoinformation
+35304194,confidence,0,UE Geoinformation
+35304175,confidence,0,UE Geoinformation
+35316343,confidence,0,UE Geoinformation
+35269181,confidence,0,UE Geoinformation
+35304156,confidence,0,UE Geoinformation
+35588797,confidence,0,UE Geoinformation
+37774079,confidence,0,UE Geoinformation
+37782872,confidence,0,UE Geoinformation
+37833437,confidence,0,UE Geoinformation
+37838812,confidence,0,UE Geoinformation
+37840412,confidence,0,UE Geoinformation
+35903449,confidence,0,CONIDA
+35903468,confidence,0,CONIDA
+35909258,confidence,0,Independent analyst
+ORBITAAI,confidence,1,ORBITAAI
+35022830,impact_breakdown,0,CONAE
+35022770,impact_breakdown,1,CONAE
+35124042,impact_breakdown,0,CONAE
+35159760,impact_breakdown,0,CONAE
+35281237,impact_breakdown,0,CONAE
+35286389,impact_breakdown,0,CONAE
+35436997,impact_breakdown,0,CONAE
+35063152,impact_breakdown,0,MBRSC
+37411256,impact_breakdown,0,MBRSC
+35097942,impact_breakdown,0,SANSA
+35262443,impact_breakdown,0,SANSA
+35267998,impact_breakdown,0,SANSA
+35268890,impact_breakdown,0,SANSA
+35513493,impact_breakdown,0,SANSA
+35513712,impact_breakdown,0,SANSA
+36401497,impact_breakdown,0,SANSA
+35143135,impact_breakdown,1,UE Geoinformation
+35159734,impact_breakdown,1,UE Geoinformation
+35209356,impact_breakdown,0,UE Geoinformation
+35588778,impact_breakdown,0,UE Geoinformation
+35304194,impact_breakdown,0,UE Geoinformation
+35304175,impact_breakdown,0,UE Geoinformation
+35316343,impact_breakdown,1,UE Geoinformation
+35269181,impact_breakdown,0,UE Geoinformation
+35304156,impact_breakdown,1,UE Geoinformation
+35588797,impact_breakdown,0,UE Geoinformation
+37774079,impact_breakdown,0,UE Geoinformation
+37782872,impact_breakdown,0,UE Geoinformation
+37833437,impact_breakdown,0,UE Geoinformation
+37838812,impact_breakdown,1,UE Geoinformation
+37840412,impact_breakdown,0,UE Geoinformation
+35903449,impact_breakdown,0,CONIDA
+35903468,impact_breakdown,0,CONIDA
+35909258,impact_breakdown,0,Independent analyst
+ORBITAAI,impact_breakdown,0,ORBITAAI
+35022830,vectors,0,CONAE
+35022770,vectors,0,CONAE
+35124042,vectors,0,CONAE
+35159760,vectors,0,CONAE
+35281237,vectors,0,CONAE
+35286389,vectors,0,CONAE
+35436997,vectors,0,CONAE
+35063152,vectors,0,MBRSC
+37411256,vectors,0,MBRSC
+35097942,vectors,0,SANSA
+35262443,vectors,0,SANSA
+35267998,vectors,0,SANSA
+35268890,vectors,0,SANSA
+35513493,vectors,0,SANSA
+35513712,vectors,0,SANSA
+36401497,vectors,0,SANSA
+35143135,vectors,0,UE Geoinformation
+35159734,vectors,0,UE Geoinformation
+35209356,vectors,0,UE Geoinformation
+35588778,vectors,0,UE Geoinformation
+35304194,vectors,0,UE Geoinformation
+35304175,vectors,0,UE Geoinformation
+35316343,vectors,0,UE Geoinformation
+35269181,vectors,0,UE Geoinformation
+35304156,vectors,0,UE Geoinformation
+35588797,vectors,0,UE Geoinformation
+37774079,vectors,0,UE Geoinformation
+37782872,vectors,0,UE Geoinformation
+37833437,vectors,0,UE Geoinformation
+37838812,vectors,0,UE Geoinformation
+37840412,vectors,0,UE Geoinformation
+35903449,vectors,0,CONIDA
+35903468,vectors,0,CONIDA
+35909258,vectors,0,Independent analyst
+ORBITAAI,vectors,1,ORBITAAI

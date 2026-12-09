@@ -1,0 +1,67 @@
+{
+  "n_maps": 34,
+  "n_activations": 9,
+  "n_producers": 6,
+  "n_maps_with_area": 26,
+  "n_issues": 52,
+  "n_issues_manual": 29,
+  "n_issues_automatic": 23,
+  "n_maps_with_issue": 27,
+  "n_maps_with_high_issue": 4,
+  "issues_by_class": {
+    "crs_label_mismatch": 14,
+    "typo_text": 12,
+    "metadata_date_mismatch": 7,
+    "method_label_mismatch": 3,
+    "typo_year": 3,
+    "credit_year_incomplete": 2,
+    "typo_coordinate": 1,
+    "stale_field": 1,
+    "typo_number": 1,
+    "undeclared_date": 1,
+    "terminology_inconsistency": 1,
+    "legend_ambiguity": 1,
+    "layer_name_leak": 1,
+    "duplicated_text": 1,
+    "placeholder_left": 1,
+    "as_of_after_image": 1,
+    "non_monotonic_area": 1
+  },
+  "issues_by_family": {
+    "typographic": 18,
+    "coordinate system": 14,
+    "dates & metadata": 12,
+    "method & semantics": 5,
+    "cartographic": 3
+  },
+  "inter_producer_pairs": [
+    {
+      "site_key": "AR1010-LosAlerces",
+      "s2_date": "2026-01-09",
+      "producer_a": "CONAE",
+      "area_a_ha": 7313.0,
+      "producer_b": "MBRSC",
+      "area_b_ha": 5500.0,
+      "sym_pct_diff": 28.3
+    },
+    {
+      "site_key": "ZA1011-Stanford",
+      "s2_date": "2026-01-19",
+      "producer_a": "SANSA",
+      "area_a_ha": 13239.5,
+      "producer_b": "UE Geoinformation",
+      "area_b_ha": 11548.0,
+      "sym_pct_diff": 13.6
+    }
+  ],
+  "publication_lag_days_median": 4.0,
+  "rubric_max": 21,
+  "rubric_charter_median": 15.0,
+  "rubric_charter_range": [
+    7,
+    18
+  ],
+  "rubric_orbitaai": 14,
+  "orbitaai_runtime_s_median_detected": 16.764341244001116,
+  "orbitaai_report_s_median_detected": 14.223083577500802
+}
