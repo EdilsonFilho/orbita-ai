@@ -31,11 +31,49 @@ class OllamaUsage:
     total_duration_ms: float | None = None
     load_duration_ms: float | None = None
     numbers_validated_ok: bool | None = None
+    unsupported_numbers: list[float] = field(default_factory=list)
+    raw_text: str | None = None  # LLM output before any fallback, kept for auditing
+    format_ok: bool | None = None
+    format_issues: list[str] = field(default_factory=list)
+    prompt_version: str | None = None
+
+
+# v1: free-text generation (2026-08). v2: structured JSON output, low temperature, confidence level
+# given as a fact (2026-12-09) -- after v1 put meta-text ("Here is the paragraph:") in 62% of texts.
+PROMPT_VERSION = "v2-structured"
+NARRATIVE_SCHEMA = {
+    "type": "object",
+    "properties": {"comments": {"type": "string"}},
+    "required": ["comments"],
+}
+_META_TEXT = re.compile(
+    r"^\s*(here is|here's|sure|certainly|below is|comments?\s*/\s*notes)|paragraph:", re.IGNORECASE
+)
+
+
+def confidence_level(confidence: float) -> str:
+    return "High" if confidence >= 0.6 else ("Moderate" if confidence >= 0.3 else "Low")
+
+
+def format_issues(text: str) -> list[str]:
+    """Publishability check for report prose: no meta-text/preamble, no markdown or wrapping
+    quotes, 1-4 sentences."""
+    issues = []
+    if not text.strip():
+        return ["empty"]
+    if _META_TEXT.search(text):
+        issues.append("meta_text")
+    if "**" in text or text.lstrip().startswith(("#", "-", '"')):
+        issues.append("markup_or_quotes")
+    n_sentences = len(re.findall(r"[.!?](\s|$)", text.strip()))
+    if not 1 <= n_sentences <= 4:
+        issues.append(f"sentences={n_sentences}")
+    return issues
 
 
 def fixed_narrative(event_type: str, area_km2: float, confidence: float) -> str:
     label = EVENT_TYPE_LABELS.get(event_type, event_type)
-    confidence_word = "High" if confidence >= 0.6 else ("Moderate" if confidence >= 0.3 else "Low")
+    confidence_word = confidence_level(confidence)
     return (
         f"{confidence_word} confidence anomaly detected consistent with a {label.lower()} signature. "
         f"The affected extent is estimated at approximately {area_km2:.1f} km², derived from a "
@@ -45,19 +83,28 @@ def fixed_narrative(event_type: str, area_km2: float, confidence: float) -> str:
     )
 
 
+# Tokens that contain digits but are not quantities: sensor/band names and unit exponents (km2, m^2).
+_NON_QUANTITY_TOKENS = re.compile(r"Sentinel-?\s?[12]|L2A|\bS2\b|\bB\d{2}\b|(?<=[a-z])[23]\b|\^[23]", re.IGNORECASE)
+
+
 def _extract_numbers(text: str) -> list[float]:
-    return [float(m) for m in re.findall(r"-?\d+\.?\d*", text)]
+    text = _NON_QUANTITY_TOKENS.sub(" ", text)
+    return [float(m.replace(",", "")) for m in re.findall(r"\d[\d,]*\.?\d*", text)]
 
 
-def validate_numbers_in_text(text: str, area_km2: float, tolerance: float = 0.05) -> bool:
-    """Anti-hallucination check: any area-like number mentioned in the text must
-    be close to the real computed value. If no number close to it is found but numbers ARE
-    present, flag as failed; if the text mentions no numbers at all, treat as vacuously OK
-    (nothing to contradict) but this should be rare given the prompt asks for the figure."""
-    numbers = _extract_numbers(text)
-    if not numbers:
-        return True
-    return any(abs(n - area_km2) <= max(area_km2, 1.0) * tolerance for n in numbers)
+def unsupported_numbers(text: str, area_km2: float, confidence: float,
+                        tolerance: float = 0.05) -> list[float]:
+    """Strict anti-hallucination check: every number in the text must match a fact given in the
+    prompt -- the area (within 5%), the confidence score (as 0-1 or as a percentage), or the
+    0-1 scale bounds. Returns the numbers that match nothing (empty list = text is supported)."""
+    allowed = [(area_km2, max(area_km2, 1.0) * tolerance), (confidence, 0.011),
+               (confidence * 100, 1.1), (0.0, 0.0), (1.0, 0.0)]
+    return [n for n in _extract_numbers(text)
+            if not any(abs(n - v) <= tol for v, tol in allowed)]
+
+
+def validate_numbers_in_text(text: str, area_km2: float, confidence: float) -> bool:
+    return not unsupported_numbers(text, area_km2, confidence)
 
 
 def generate_narrative(
@@ -74,18 +121,31 @@ def generate_narrative(
     import ollama as ollama_client
 
     label = EVENT_TYPE_LABELS.get(event_type, event_type)
+    system = (
+        "You write the comments section of operational satellite disaster reports. Return JSON "
+        "with a single field 'comments' holding only the report prose: 2-3 sentences, no "
+        "introduction, no heading, no quotes. Use only the facts given; never add numbers, "
+        "places, dates, causes or impacts that are not given."
+    )
     prompt = (
-        f"Write a 2-3 sentence 'Comments/Notes' paragraph for a satellite disaster report, in the "
-        f"style of an operational anomaly report. Facts (use these exact numbers, do not invent "
-        f"or change any number): event type = {label}; detected area = {area_km2:.1f} square "
-        f"kilometers; detection confidence score = {confidence:.2f} (on a 0-1 scale). "
-        f"Do not mention coordinates or dates not given here. Be factual and concise."
+        f"Facts: event type = {label}; detected area = {area_km2:.1f} square kilometers; "
+        f"detection confidence score = {confidence:.2f} on a 0-1 scale (confidence level: "
+        f"{confidence_level(confidence)}); method = automated comparison of pre-event and "
+        f"event Sentinel-2 imagery; the product has not been reviewed by a human analyst."
     )
 
     client = ollama_client.Client(host=ollama_host) if ollama_host else ollama_client.Client()
-    response = client.generate(model=ollama_model, prompt=prompt)
+    response = client.generate(
+        model=ollama_model, system=system, prompt=prompt, format=NARRATIVE_SCHEMA,
+        options={"temperature": 0.2},
+    )
 
-    text = response["response"].strip()
+    import json
+
+    try:
+        text = str(json.loads(response["response"]).get("comments", "")).strip()
+    except (json.JSONDecodeError, AttributeError):
+        text = response["response"].strip()
     usage = OllamaUsage(
         used=True,
         model=ollama_model,
@@ -93,11 +153,16 @@ def generate_narrative(
         completion_tokens=response.get("eval_count"),
         total_duration_ms=(response.get("total_duration") or 0) / 1e6,
         load_duration_ms=(response.get("load_duration") or 0) / 1e6,
-        numbers_validated_ok=validate_numbers_in_text(text, area_km2),
+        unsupported_numbers=unsupported_numbers(text, area_km2, confidence),
+        raw_text=text,
+        format_issues=format_issues(text),
+        prompt_version=PROMPT_VERSION,
     )
+    usage.numbers_validated_ok = not usage.unsupported_numbers
+    usage.format_ok = not usage.format_issues
 
-    if not usage.numbers_validated_ok:
-        # Fall back to the fixed template rather than publish a hallucinated number.
+    if not (usage.numbers_validated_ok and usage.format_ok):
+        # Fall back to the fixed template rather than publish an unsupported number or meta-text.
         text = fixed_narrative(event_type, area_km2, confidence)
 
     return text, usage
