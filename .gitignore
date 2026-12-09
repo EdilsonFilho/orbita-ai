@@ -13,7 +13,7 @@ __pycache__/
 .env
 copernicus.txt
 *.txt
-*.docx
+
 
 data/
 
