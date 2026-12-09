@@ -1,0 +1,21 @@
+# Internal notes -- not part of the public repo
+*.md
+!README.md
+*.txt
+docs/
+
+# Standard Python hygiene
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets -- never track credentials
+.env
+copernicus.txt
+*.txt
+
+data/
+
+# Third-party copyrighted material (e.g. real Charter/Pleiades/commercial-imagery products kept
+# for internal reference/comparison) -- never redistribute via the public repo.
+reports_reference/
