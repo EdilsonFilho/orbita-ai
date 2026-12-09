@@ -12,13 +12,20 @@ Scene acquisition → preprocessing → event detection → denoising → vector
 geospatial metrics → annotated map → PDF report.
 
 - Wildfires: dNBR + Otsu threshold
-- Floods: MNDWI + Otsu threshold (experimental, low recall)
+- Floods: MNDWI with tiled Otsu threshold, permanent-water mask and change check vs. baseline
+
+## Data
+
+- Cases: International Charter public activations API (event type, date, center point).
+- Imagery: Sentinel-2 L2A from the Copernicus Data Space Ecosystem, 18 × 18 km AOI around the
+  center point, 20 m pixels in the local UTM zone. Baseline and event scenes are chosen by cloud
+  cover measured inside the AOI (SCL layer), not by tile-level cloud cover.
 
 ## Setup
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install numpy pandas rasterio geopandas shapely scikit-image matplotlib \
+pip install numpy scipy pandas rasterio pyproj geopandas shapely scikit-image matplotlib \
             jinja2 weasyprint ollama requests python-dotenv python-dateutil jupyterlab
 ```
 
@@ -32,8 +39,10 @@ CDSE_CLIENT_SECRET=...
 ## Usage
 
 ```bash
-python scripts/backfill_charter_cases.py               # build case bank from Charter activations
-python scripts/fetch_case_imagery.py --all-train       # download baseline + event scenes
+python scripts/backfill_charter_cases.py                  # build case bank from Charter activations
+python scripts/fetch_case_imagery.py --all-train --dry-run  # select scenes only
+python scripts/fetch_case_imagery.py --all-train          # download baseline + event scenes
+python scripts/fetch_case_imagery.py --all-train --force  # re-download cases that already have imagery
 ```
 
 Then run the pipeline from `notebooks/00_run_pipeline.ipynb`, or directly:
@@ -43,8 +52,21 @@ from orbitaai.pipeline import run_case
 run_case("wildfire-in-kazakhstan-activation-1044")
 ```
 
-Outputs go to `data/outputs/<case_id>/`. Report text can optionally be drafted by a local
-Ollama model (`use_ollama=True`); all numbers come from the computed metrics.
+Outputs per detected case, in `data/outputs/<case_id>/`:
+
+| File | Content |
+|---|---|
+| `mask.tif` | Binary event mask (GeoTIFF, UTM) |
+| `detection.geojson` | Event boundaries (WGS84), with per-polygon area |
+| `detection.shp` | Event boundaries (UTM), with per-polygon area |
+| `map.png` | Annotated map |
+| `report.pdf` | Standardized report |
+
+Report text can optionally be drafted by a local Ollama model (`use_ollama=True`). All numbers
+come from the computed metrics, and the generated text is checked against them.
+
+Each run appends one record to `data/metrics/runs.jsonl`: stage timings, detection confidence,
+geospatial metrics, imagery dates and cloud cover, and LLM usage.
 
 ## Layout
 

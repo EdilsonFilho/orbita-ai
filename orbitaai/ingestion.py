@@ -18,6 +18,9 @@ CASES_DIR = Path(__file__).resolve().parent.parent / "data" / "cases"
 
 # Band order baked into every GeoTIFF fetched by scripts/fetch_case_imagery.py.
 BAND_NAMES = ["B02", "B03", "B04", "B08", "B11", "B12", "SCL"]
+# Integer GeoTIFFs store reflectance x 10000 (SCL stays as class codes). Float GeoTIFFs (older
+# fetches) already hold reflectance in [0, 1].
+DEFAULT_REFLECTANCE_SCALE = 10000
 
 
 @dataclass
@@ -32,6 +35,19 @@ class Scene:
 
     def __getitem__(self, band_name: str) -> np.ndarray:
         return self.bands[band_name]
+
+    @property
+    def pixel_size_m(self) -> float:
+        """Side of a square with the same ground area as one pixel, in meters (for size-based
+        parameters). Geographic-CRS pixels are not square on the ground, hence the mean."""
+        res_x, res_y = abs(self.transform.a), abs(self.transform.e)
+        if self.crs is not None and self.crs.is_geographic:
+            height = self.bands[BAND_NAMES[0]].shape[0]
+            lat = self.transform.f + self.transform.e * height / 2
+            x_m = res_x * 111_320 * float(np.cos(np.radians(lat)))
+            y_m = res_y * 110_574
+            return float(np.sqrt(x_m * y_m))
+        return float(np.sqrt(res_x * res_y))
 
 
 class CaseNotFoundError(Exception):
@@ -54,7 +70,8 @@ def get_case_metadata(case_id: str) -> dict:
     return _load_metadata(case_id)
 
 
-def _load_scene(case_id: str, subdir: str, files: list[str], bbox: list[float] | None) -> Scene:
+def _load_scene(case_id: str, subdir: str, files: list[str], bbox: list[float] | None,
+                reflectance_scale: float = DEFAULT_REFLECTANCE_SCALE) -> Scene:
     if not files:
         raise CaseNotReadyError(
             f"Case '{case_id}' has no {subdir} file recorded in metadata.json -- "
@@ -74,18 +91,26 @@ def _load_scene(case_id: str, subdir: str, files: list[str], bbox: list[float] |
             f"Case '{case_id}' {subdir} raster has {arr.shape[0]} bands, expected "
             f"{len(BAND_NAMES)} ({BAND_NAMES}). Was it fetched by a different script version?"
         )
-    bands = {name: arr[i] for i, name in enumerate(BAND_NAMES)}
+    if np.issubdtype(arr.dtype, np.integer):
+        bands = {
+            name: arr[i] if name == "SCL" else (arr[i] / reflectance_scale).astype(np.float32)
+            for i, name in enumerate(BAND_NAMES)
+        }
+    else:
+        bands = {name: arr[i] for i, name in enumerate(BAND_NAMES)}
     return Scene(bands=bands, transform=transform, crs=crs, bbox=bbox, path=path)
 
 
 def get_baseline(case_id: str) -> Scene:
     meta = _load_metadata(case_id)
-    return _load_scene(case_id, "baseline", meta["baseline"]["files"], meta.get("bbox"))
+    return _load_scene(case_id, "baseline", meta["baseline"]["files"], meta.get("bbox"),
+                       meta.get("reflectance_scale", DEFAULT_REFLECTANCE_SCALE))
 
 
 def get_event_scene(case_id: str) -> Scene:
     meta = _load_metadata(case_id)
-    return _load_scene(case_id, "event", meta["event"]["files"], meta.get("bbox"))
+    return _load_scene(case_id, "event", meta["event"]["files"], meta.get("bbox"),
+                       meta.get("reflectance_scale", DEFAULT_REFLECTANCE_SCALE))
 
 
 def list_cases(split: str | None = None, usable_only: bool = True) -> list[str]:

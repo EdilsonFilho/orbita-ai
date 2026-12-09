@@ -13,6 +13,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
+from scipy.ndimage import binary_dilation, label
 from skimage.filters import threshold_otsu
 
 from orbitaai.ingestion import Scene
@@ -24,6 +25,20 @@ DNBR_HIGH_SEVERITY_REF = 0.66
 
 SUPPORTED_EVENT_TYPES = {"floods", "fires"}
 
+# Flood detection parameters (v0 heuristics, set by visual QA on real cases; tune once ground
+# truth exists).
+MNDWI_WATER_DEFAULT = 0.0          # standard MNDWI water/non-water split (Xu, 2006)
+MNDWI_WATER_RANGE = (-0.1, 0.4)    # plausible range for a data-driven water threshold
+FLOOD_TILE_M = 1100                # tile size for split-based Otsu
+FLOOD_MIN_BIMODAL_TILES = 3
+FLOOD_MIN_VALID_FRACTION = 0.05    # below this, the AOI is too cloudy to say anything
+FLOOD_MIN_DMNDWI = 0.1             # minimum MNDWI increase vs. baseline to count as new water
+PERMANENT_WATER_BUFFER_M = 70
+WATER_MAX_BLUE = 0.2               # reflectance; brighter = cloud/snow/sand, not water
+WATER_MAX_NIR = 0.2
+MNDWI_CONFIDENCE_SCALE = 0.3       # margin above threshold that maps to confidence 1.0
+FLOOD_MIN_PATCH_M2 = 60_000        # 0.06 km^2; smaller patches count as incoherent for confidence
+
 
 @dataclass
 class DetectionResult:
@@ -32,7 +47,41 @@ class DetectionResult:
     method: str               # e.g. "classical_threshold"
     index_name: str           # which index drove the detection (for QA/plots)
     index_array: np.ndarray   # the underlying index/difference raster (for QA/plots)
-    threshold: float          # the Otsu threshold actually used
+    threshold: float          # the threshold actually used
+    note: str = ""            # how the threshold was chosen, or why nothing was detected
+
+
+def water_threshold(index: np.ndarray, valid: np.ndarray, tile_px: int) -> tuple[float, str]:
+    """Split-based (tiled) Otsu threshold for a water index (after Martinis et al., 2009).
+
+    A single global Otsu split fails when water is a small minority of the scene: on real v0
+    flood cases (water < 1% of the AOI) it landed between -0.35 and -0.77, i.e. it separated
+    land-cover types, not water from land. Instead, Otsu is computed only on tiles that are
+    clearly bimodal (both classes well represented and well separated), and the median of those
+    tile thresholds is used. Falls back to the standard MNDWI water threshold of 0 (Xu, 2006)
+    when too few bimodal tiles exist.
+    """
+    h, w = index.shape
+    tile_thresholds = []
+    for i in range(0, h, tile_px):
+        for j in range(0, w, tile_px):
+            tile_valid = valid[i:i + tile_px, j:j + tile_px]
+            values = index[i:i + tile_px, j:j + tile_px][tile_valid]
+            if tile_valid.mean() < 0.5 or values.size < 50 or np.ptp(values) == 0:
+                continue
+            t = threshold_otsu(values)
+            low, high = values[values <= t], values[values > t]
+            high_fraction = high.size / values.size
+            if (
+                0.1 <= high_fraction <= 0.9
+                and high.mean() - low.mean() >= 0.3
+                and t > -0.3
+            ):
+                tile_thresholds.append(t)
+    if len(tile_thresholds) < FLOOD_MIN_BIMODAL_TILES:
+        return MNDWI_WATER_DEFAULT, "fixed"
+    t = float(np.clip(np.median(tile_thresholds), *MNDWI_WATER_RANGE))
+    return t, f"tiled_otsu({len(tile_thresholds)} tiles)"
 
 
 def _detect_flood(baseline: Scene, event: Scene, valid: np.ndarray) -> DetectionResult:
@@ -45,25 +94,51 @@ def _detect_flood(baseline: Scene, event: Scene, valid: np.ndarray) -> Detection
 
     mndwi_baseline = mndwi(baseline)
     mndwi_event = mndwi(event)
+    empty = np.zeros_like(valid, dtype=bool)
 
-    # Otsu needs a 1D sample of valid pixels; skip (return empty) if too few to threshold.
-    valid_event_vals = mndwi_event[valid]
-    if valid_event_vals.size < 100 or np.allclose(valid_event_vals, valid_event_vals[0]):
-        empty = np.zeros_like(valid, dtype=bool)
-        return DetectionResult(empty, 0.0, "classical_threshold", "mndwi", mndwi_event, float("nan"))
+    valid_fraction = float(valid.mean())
+    if valid_fraction < FLOOD_MIN_VALID_FRACTION:
+        return DetectionResult(
+            empty, 0.0, "classical_threshold", "mndwi", mndwi_event, float("nan"),
+            note=f"insufficient clear pixels in AOI ({valid_fraction:.1%})",
+        )
 
-    threshold = float(threshold_otsu(valid_event_vals))
-    water_event = (mndwi_event > threshold) & valid
-    water_baseline = (mndwi_baseline > threshold) & valid
-    new_flood = water_event & ~water_baseline
+    px = event.pixel_size_m
+    threshold, threshold_source = water_threshold(mndwi_event, valid, max(int(FLOOD_TILE_M / px), 8))
+
+    # Water is dark in visible and NIR. Bright pixels with high MNDWI are cloud/snow missed by
+    # SCL (observed: an undetected cloud in a real case read as ~0.5 km^2 of "new water").
+    dark = (event["B02"] < WATER_MAX_BLUE) & (event["B08"] < WATER_MAX_NIR)
+    water_event = (mndwi_event > threshold) & dark & valid
+
+    # Permanent water (baseline water or SCL water class), dilated to absorb shoreline and
+    # river-width jitter between dates. Without this, sea turbidity changes on a coastal AOI
+    # read as tens of km^2 of "new" water.
+    permanent = (mndwi_baseline > threshold) | (baseline["SCL"] == 6)
+    permanent = binary_dilation(permanent, iterations=max(round(PERMANENT_WATER_BUFFER_M / px), 1))
+
+    # Require a real increase against the baseline, not just an above-threshold event value.
+    increased = (mndwi_event - mndwi_baseline) > FLOOD_MIN_DMNDWI
+    new_flood = water_event & ~permanent & increased
 
     if new_flood.any():
         margin = mndwi_event[new_flood].mean() - threshold
-        confidence = float(np.clip(margin / max(1.0 - threshold, 1e-6), 0.0, 1.0))
+        spectral = float(np.clip(margin / MNDWI_CONFIDENCE_SCALE, 0.0, 1.0))
+        # Spatial coherence: share of new-water pixels in contiguous patches. Scattered isolated
+        # pixels (mixed shoreline pixels, residual noise) are not evidence of a flood.
+        labels, _ = label(new_flood)
+        patch_sizes = np.bincount(labels.ravel())
+        patch_sizes[0] = 0
+        coherent = patch_sizes[labels] * px * px >= FLOOD_MIN_PATCH_M2
+        coherence = float(coherent[new_flood].mean())
+        confidence = spectral * coherence
     else:
         confidence = 0.0
 
-    return DetectionResult(new_flood, confidence, "classical_threshold", "mndwi", mndwi_event, threshold)
+    return DetectionResult(
+        new_flood, confidence, "classical_threshold", "mndwi", mndwi_event, threshold,
+        note=f"threshold={threshold_source}",
+    )
 
 
 def _detect_fire(baseline: Scene, event: Scene, valid: np.ndarray) -> DetectionResult:

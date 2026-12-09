@@ -7,24 +7,29 @@ stages must never recompute these -- only read them from here.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 
 import geopandas as gpd
 import numpy as np
+import rasterio
 import rasterio.features
 from shapely.geometry import shape
 from skimage.morphology import binary_opening, remove_small_objects
 
 
-def denoise_mask(mask: np.ndarray, min_object_size_px: int = 150) -> np.ndarray:
-    """Morphological opening + small-object removal (pipeline stage 4).
+# v0 heuristic chosen by visual QA: removes speckle on non-event terrain (rock/snow) and
+# shoreline noise on flood cases while keeping small real burn scars (a 0.35 km^2 heath fire).
+# 0.05 km^2 already lets noise patches through on flood cases. Revisit once ground truth exists.
+MIN_OBJECT_AREA_M2 = 100_000  # 0.1 km^2 (10 ha) minimum mapping unit
 
-    min_object_size_px=150 is a v0 heuristic (at ~35 m/px this is ~0.18 km^2) chosen after visual
-    QA on the first smoke-test case showed speckle noise scattered across non-event terrain
-    (rock/snow) with the classical Otsu threshold. Revisit
-    once ground truth is available to tune this properly instead of by eye.
-    """
+
+def denoise_mask(mask: np.ndarray, pixel_size_m: float,
+                 min_object_area_m2: float = MIN_OBJECT_AREA_M2) -> np.ndarray:
+    """Morphological opening + small-object removal (pipeline stage 4). The minimum object size
+    is an area, so the result does not depend on the raster resolution."""
     opened = binary_opening(mask)
-    return remove_small_objects(opened, min_size=min_object_size_px)
+    min_px = max(int(round(min_object_area_m2 / pixel_size_m**2)), 1)
+    return remove_small_objects(opened, min_size=min_px)
 
 
 def polygonize(mask: np.ndarray, transform, crs) -> gpd.GeoDataFrame:
@@ -34,8 +39,8 @@ def polygonize(mask: np.ndarray, transform, crs) -> gpd.GeoDataFrame:
     if not geoms:
         return gpd.GeoDataFrame({"geometry": []}, crs=crs)
     gdf = gpd.GeoDataFrame({"geometry": geoms}, crs=crs)
-    # Simplify tolerance in degrees (~11 m at the equator) -- Douglas-Peucker.
-    gdf["geometry"] = gdf["geometry"].simplify(0.0001, preserve_topology=True)
+    # Douglas-Peucker with a tolerance of half a pixel, in the raster's own CRS units.
+    gdf["geometry"] = gdf["geometry"].simplify(abs(transform.a) / 2, preserve_topology=True)
     return gdf
 
 
@@ -60,7 +65,7 @@ def compute_metrics(gdf: gpd.GeoDataFrame) -> GeospatialMetrics | None:
     if gdf.empty:
         return None
 
-    centroid_wgs84 = gdf.union_all().centroid
+    centroid_wgs84 = gdf.to_crs(epsg=4326).union_all().centroid
     epsg = estimate_utm_epsg(centroid_wgs84.x, centroid_wgs84.y)
     gdf_proj = gdf.to_crs(epsg=epsg)
 
@@ -75,6 +80,32 @@ def compute_metrics(gdf: gpd.GeoDataFrame) -> GeospatialMetrics | None:
         crs_used_for_area=f"EPSG:{epsg}",
         n_polygons=len(gdf),
     )
+
+
+def export_products(mask: np.ndarray, gdf: gpd.GeoDataFrame, transform, crs,
+                    out_dir: Path) -> dict[str, Path]:
+    """Write the operational vector/raster products: binary mask (GeoTIFF), event boundaries as
+    GeoJSON (WGS84, per RFC 7946) and Shapefile (native CRS), each polygon with its own area."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths = {
+        "mask_geotiff": out_dir / "mask.tif",
+        "geojson": out_dir / "detection.geojson",
+        "shapefile": out_dir / "detection.shp",
+    }
+    with rasterio.open(
+        paths["mask_geotiff"], "w", driver="GTiff", height=mask.shape[0], width=mask.shape[1],
+        count=1, dtype="uint8", crs=crs, transform=transform, compress="deflate", nodata=None,
+    ) as dst:
+        dst.write(mask.astype(np.uint8), 1)
+
+    gdf = gdf.copy()
+    if not gdf.empty:
+        centroid = gdf.to_crs(epsg=4326).union_all().centroid
+        epsg = estimate_utm_epsg(centroid.x, centroid.y)
+        gdf["area_km2"] = gdf.to_crs(epsg=epsg).geometry.area / 1e6
+    gdf.to_crs(epsg=4326).to_file(paths["geojson"], driver="GeoJSON")
+    gdf.to_file(paths["shapefile"])
+    return paths
 
 
 def compute_iou(pred_mask: np.ndarray, ground_truth_mask: np.ndarray) -> float:

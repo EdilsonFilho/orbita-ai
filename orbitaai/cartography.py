@@ -47,8 +47,13 @@ def render_map(
         detection_gdf.boundary.plot(ax=ax, color="#ff3b30", linewidth=2)
 
     ax.set_title(title, fontsize=12, fontweight="bold")
-    ax.set_xlabel("Longitude")
-    ax.set_ylabel("Latitude")
+    if event_scene.crs is not None and event_scene.crs.is_projected:
+        epsg = event_scene.crs.to_epsg()
+        ax.set_xlabel(f"Easting (m, EPSG:{epsg})")
+        ax.set_ylabel("Northing (m)")
+    else:
+        ax.set_xlabel("Longitude")
+        ax.set_ylabel("Latitude")
     ax.ticklabel_format(useOffset=False, style="plain")
 
     if not detection_gdf.empty:

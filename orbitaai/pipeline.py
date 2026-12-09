@@ -17,6 +17,12 @@ from orbitaai.ingestion import get_baseline, get_case_metadata, get_event_scene
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "data" / "outputs"
 
 
+def _finish(record: dict, t_start: float) -> None:
+    """Stamp end-to-end runtime (scene load -> last product written) and append the record."""
+    record["total_runtime_s"] = time.perf_counter() - t_start
+    metrics_log.append_run_record(record)
+
+
 @dataclass
 class PipelineResult:
     case_id: str
@@ -37,30 +43,41 @@ def run_case(
     meta = get_case_metadata(case_id)
     event_type = meta["event_type"]
     record = metrics_log.new_record(case_id, meta["split"], event_type)
+    t_start = time.perf_counter()
+    iq = meta.get("imagery_quality", {})
+    record["imagery"] = {
+        "event_acquired": meta["event"].get("acquired"),
+        "event_days_after_activation": meta["event"].get("days_after_activation"),
+        "event_aoi_invalid_pct": iq.get("event_aoi_invalid_pct"),
+        "baseline_acquired": (meta["baseline"].get("dates") or [None])[0],
+        "resolution_m": meta.get("resolution_m"),
+    }
 
+    t0 = time.perf_counter()
     baseline = get_baseline(case_id)
     event = get_event_scene(case_id)
+    record["stage_timings_s"]["ingestion"] = time.perf_counter() - t0
 
     # --- Detection (stage 3) ---
     t0 = time.perf_counter()
     result = detection.detect(event_type, baseline, event)
     record["stage_timings_s"]["detection"] = time.perf_counter() - t0
-    record["detection"] = {"method": result.method, "confidence": result.confidence}
+    record["detection"] = {"method": result.method, "confidence": result.confidence, "note": result.note}
 
     detected = result.mask.any() and result.confidence >= min_confidence
     if not detected:
-        metrics_log.append_run_record(record)
+        _finish(record, t_start)
         return PipelineResult(case_id, False, result.confidence, None, None, record)
 
     # --- Spatial post-processing + vectorization + geospatial analysis (stages 4-6) ---
     t0 = time.perf_counter()
-    clean_mask = postprocessing.denoise_mask(result.mask)
+    clean_mask = postprocessing.denoise_mask(result.mask, event.pixel_size_m)
     gdf = postprocessing.polygonize(clean_mask, event.transform, event.crs)
     geo_metrics = postprocessing.compute_metrics(gdf)
     record["stage_timings_s"]["postprocessing"] = time.perf_counter() - t0
 
     if geo_metrics is None:
-        metrics_log.append_run_record(record)
+        _finish(record, t_start)
         return PipelineResult(case_id, False, result.confidence, None, None, record)
 
     record["metrics"] = {
@@ -70,8 +87,12 @@ def run_case(
         "crs_used_for_area": geo_metrics.crs_used_for_area,
     }
 
-    # --- Cartographic composition (stage 7) ---
     case_dir = OUTPUT_DIR / case_id
+    t0 = time.perf_counter()
+    postprocessing.export_products(clean_mask, gdf, event.transform, event.crs, case_dir)
+    record["stage_timings_s"]["export"] = time.perf_counter() - t0
+
+    # --- Cartographic composition (stage 7) ---
     t0 = time.perf_counter()
     map_path = cartography.render_map(
         event, gdf, title=meta["charter_title"], out_path=case_dir / "map.png"
@@ -95,6 +116,8 @@ def run_case(
         "issued_at": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
         "charter_title": meta["charter_title"],
         "occurrence_date": meta["activation_date"],
+        "event_acquired": (meta["event"].get("acquired") or "n/a")[:10],
+        "baseline_acquired": ((meta["baseline"].get("dates") or ["n/a"])[0])[:10],
         "satellite": meta["satellite"],
         "sensor_mode": meta["sensor_mode"],
         "country": meta["country"],
@@ -112,5 +135,5 @@ def run_case(
     pdf_path = report.render_pdf(context, case_dir / "report.pdf")
     record["stage_timings_s"]["report"] = time.perf_counter() - t0
 
-    metrics_log.append_run_record(record)
+    _finish(record, t_start)
     return PipelineResult(case_id, True, result.confidence, geo_metrics.area_km2, pdf_path, record)
